@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>はじめてのAIプログラミング環境セットアップガイド（Python + VS Code + Codex）</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #f0f5f1;
+      --surface-warm: #fffbf2;
+      --surface-sky: #f0f7ff;
+      --surface-rose: #fff5f5;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #dce5df;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-light: #dcfce7;
+      --primary-mid: #22c55e;
+      --accent-blue: #0369a1;
+      --accent-blue-bg: #e0f2fe;
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fef3c7;
+      --accent-red: #b91c1c;
+      --accent-red-bg: #fee2e2;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .os-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .os-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .os-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #15803d);
+      transition: width 0.35s ease;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #1d9a4a 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 38px 34px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f0fdf4;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: #ecfdf5;
+      max-width: 720px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Quick Jump TOC */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-light);
+      margin: 0 0 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--surface-soft);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .section-card h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 25px);
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .section-card h3 {
+      margin: 24px 0 10px;
+      font-size: 18px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      margin-top: 0;
+      font-size: 15.5px;
+    }
+
+    /* Step Checkbox */
+    .step-done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .step-done-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .step-done-toggle.checked {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Interactive Diagram */
+    .diagram-wrapper {
+      background: linear-gradient(180deg, #fafdfb 0%, #f1f7f3 100%);
+      border: 1.5px solid #cfe3d5;
+      border-radius: var(--radius-md);
+      padding: 20px 16px 18px;
+      margin: 18px 0;
+    }
+
+    .diagram-hint {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+
+    .arch-svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diag-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .diag-node:hover {
+      filter: drop-shadow(0 6px 12px rgba(21, 128, 61, 0.28));
+      transform: translateY(-2px);
+    }
+
+    .diag-node.active-node .node-shape {
+      stroke: #f59e0b;
+      stroke-width: 4;
+    }
+
+    .diagram-detail-box {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1.5px solid #bbf7d0;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diagram-detail-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .diagram-detail-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .diagram-detail-metaphor {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .diagram-detail-body {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* Comparison Cards (Terminal vs VS Code) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-md);
+      padding: 22px;
+      border: 1.5px solid var(--border);
+    }
+
+    .compare-card.bad {
+      background: var(--surface-rose);
+      border-color: #fecaca;
+    }
+
+    .compare-card.good {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .compare-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .compare-card.bad .compare-badge {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .compare-card.good .compare-badge {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .compare-card h3 {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      color: var(--text);
+    }
+
+    .compare-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .compare-list li {
+      margin-bottom: 7px;
+    }
+
+    .mini-terminal {
+      margin-top: 12px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .mini-terminal .err {
+      color: #fca5a5;
+    }
+
+    /* VS Code Visual Anatomy Mockup */
+    .vscode-mock {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      margin: 20px 0;
+    }
+
+    .vscode-titlebar {
+      background: #e2e8f0;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .vscode-body {
+      display: grid;
+      grid-template-columns: 165px 1fr 220px;
+      min-height: 220px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .vscode-pane {
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .vscode-sidebar {
+      background: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .vscode-editor {
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .vscode-ai {
+      background: #f0fdf4;
+    }
+
+    .vscode-bottom {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 12px 16px;
+      font-size: 13px;
+    }
+
+    .pane-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .vscode-bottom .pane-tag {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+
+    .mock-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      line-height: 1.6;
+    }
+
+    .kw { color: #7c3aed; font-weight: 600; }
+    .fn { color: #0369a1; }
+    .str { color: #15803d; }
+
+    /* Numbered Instruction List */
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+      counter-reset: substep;
+    }
+
+    .steps-list > li {
+      counter-increment: substep;
+      position: relative;
+      padding: 14px 16px 14px 54px;
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .steps-list > li::before {
+      content: counter(substep);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title-inline {
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+      border: 1px solid transparent;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+    }
+
+    .callout p:last-child, .callout ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout.tip {
+      background: var(--surface-sky);
+      border-color: #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .callout.warn {
+      background: var(--surface-warm);
+      border-color: #fde68a;
+      color: #78350f;
+    }
+
+    .callout.important {
+      background: var(--surface-rose);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .callout.safe {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
+
+    /* Installer Checkbox Mockup */
+    .installer-mock {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.14);
+    }
+
+    .installer-mock-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .installer-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fef3c7;
+      border: 2px dashed #d97706;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .fake-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: #15803d;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Copyable Box */
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      overflow-x: auto;
+    }
+
+    .copy-box.prompt-box {
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1.5px solid #86efac;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: #334155;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #475569;
+    }
+
+    .prompt-box .copy-btn {
+      background: var(--primary);
+    }
+
+    .prompt-box .copy-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Buttons & Badges */
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      margin: 6px 0;
+      transition: background 0.15s ease;
+    }
+
+    .ext-link:hover {
+      background: var(--primary-dark);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* OS conditional visibility */
+    body.os-win .mac-only { display: none !important; }
+    body.os-mac .win-only { display: none !important; }
+
+    /* Accordion / Details */
+    details {
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "＋";
+      font-size: 16px;
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "－";
+    }
+
+    details[open] summary {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Glossary Table */
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      margin-top: 12px;
+    }
+
+    .glossary-table th,
+    .glossary-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .glossary-table th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .glossary-term {
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Checklist Pre-req Grid */
+    .prereq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .prereq-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .prereq-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .prereq-item h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--primary-dark);
+    }
+
+    .prereq-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Next ideas */
+    .idea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .idea-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .idea-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .idea-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 13.5px;
+      margin-top: 32px;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .hero {
+        padding: 26px 20px;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+      .vscode-body {
+        grid-template-columns: 1fr;
+      }
+      .vscode-sidebar, .vscode-editor {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .steps-list > li {
+        padding: 14px 14px 14px 48px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .topbar, .copy-btn, .step-done-toggle {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        font-size: 12pt;
+      }
+      .section-card, .hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .hero {
+        background: #15803d !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="os-win">
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">AI</span>
+        <span>AIプログラミング環境セットアップガイド</span>
+      </a>
+
+      <div class="nav-controls">
+        <div class="os-toggle" role="group" aria-label="お使いのパソコンを選択">
+          <button type="button" class="os-btn active" id="btn-win" onclick="setOS('win')">Windows の方</button>
+          <button type="button" class="os-btn" id="btn-mac" onclick="setOS('mac')">Mac の方</button>
+        </div>
+        <div class="progress-pill" id="progress-pill">完了: 0 / 5 ステップ</div>
+      </div>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">プログラミング未経験・非エンジニア向け ステップバイステップガイド</div>
+      <h1>AIといっしょにプログラミングを始めるための<br />環境セットアップ手順書</h1>
+      <p>
+        「コードなんて書いたことがない」「黒い画面が出てきてよくわからない…」という方でも大丈夫です。<br />
+        会社の <strong>ChatGPT Enterprise</strong> と <strong>Codex</strong>、そして <strong>VS Code</strong>・<strong>Python</strong> をつないで、日本語でAIに相談しながら作業できる環境を一緒に作っていきましょう。
+      </p>
+      <div class="hero-meta">
+        <span class="hero-chip">⏱ 所要時間：約 20〜30 分</span>
+        <span class="hero-chip">💻 対応：Windows / Mac（上で切り替え可能）</span>
+        <span class="hero-chip">🔒 会社契約の ChatGPT Enterprise 連携</span>
+      </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <nav class="toc-card" aria-label="目次">
+      <div class="toc-title">このガイドの流れ（クリックで移動）</div>
+      <div class="toc-grid">
+        <a class="toc-link" href="#overview"><span class="toc-num">0</span>全体のしくみを見る</a>
+        <a class="toc-link" href="#why-vscode"><span class="toc-num">?</span>なぜ VS Code が必要？</a>
+        <a class="toc-link" href="#step1"><span class="toc-num">1</span>Python を入れる</a>
+        <a class="toc-link" href="#step2"><span class="toc-num">2</span>VS Code を入れて日本語化</a>
+        <a class="toc-link" href="#step3"><span class="toc-num">3</span>Codex 拡張機能を入れる</a>
+        <a class="toc-link" href="#step4"><span class="toc-num">4</span>ChatGPT Enterprise 連携</a>
+        <a class="toc-link" href="#step5"><span class="toc-num">5</span>はじめての実行テスト</a>
+        <a class="toc-link" href="#faq"><span class="toc-num">Q</span>困ったとき・用語辞典</a>
+      </div>
+    </nav>
+
+    <!-- Section 0: Overview & Interactive Diagram -->
+    <section class="section-card" id="overview">
+      <div class="section-header">
+        <div>
+          <span class="section-label">はじめに・全体像</span>
+          <h2>これから作る環境の「全体のしくみ」</h2>
+        </div>
+      </div>
+      <p class="lead">
+        最初に「なぜ4つもツールが出てくるの？」をスッキリ整理しましょう。<br />
+        それぞれの役割は、<strong>料理のキッチン</strong>や<strong>仕事の作業机</strong>に例えるととてもわかりやすいです。
+      </p>
+
+      <div class="diagram-wrapper">
+        <p class="diagram-hint">👇 図の中の各ブロックをクリック（またはタップ）すると、やさしい解説が表示されます</p>
+
+        <svg class="arch-svg" viewBox="0 0 780 410" role="img" aria-label="ChatGPT Enterprise、Codex、あなた、VS Code、Python、C/C++ の関係図">
+          <defs>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+            </marker>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            </marker>
+          </defs>
+
+          <!-- Arrows -->
+          <!-- ChatGPT Enterprise -> Codex -->
+          <line x1="212" y1="88" x2="262" y2="88" stroke="#15803d" stroke-width="3.5" marker-end="url(#arrow-green)" />
+          <text x="237" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">頭脳・契約</text>
+
+          <!-- Codex -> VS Code -->
+          <path d="M 358 129 L 388 184" stroke="#15803d" stroke-width="3.5" fill="none" marker-end="url(#arrow-green)" />
+          <text x="302" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">コード提案・編集</text>
+
+          <!-- Human -> VS Code -->
+          <path d="M 580 124 L 474 185" stroke="#15803d" stroke-width="3.5" fill="none" marker-end="url(#arrow-green)" />
+          <text x="580" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">指示・確認・実行</text>
+
+          <!-- VS Code -> Python -->
+          <path d="M 380 264 L 270 315" stroke="#15803d" stroke-width="3.5" fill="none" marker-end="url(#arrow-green)" />
+          <text x="272" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">実行を依頼</text>
+
+          <!-- VS Code -> C/C++ -->
+          <path d="M 460 264 L 560 315" stroke="#64748b" stroke-width="3" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow-muted)" />
+          <text x="582" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">将来ほかの言語もOK</text>
+
+          <!-- Node 1: ChatGPT Enterprise -->
+          <g class="diag-node" data-node="chatgpt" onclick="selectNode('chatgpt')">
+            <ellipse class="node-shape" cx="115" cy="88" rx="95" ry="56" fill="#15803d" stroke="#14532d" stroke-width="3" />
+            <text x="115" y="75" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800">ChatGPT</text>
+            <text x="115" y="96" text-anchor="middle" fill="#dcfce7" font-size="12.5" font-weight="700">Enterprise 契約</text>
+            <text x="115" y="114" text-anchor="middle" fill="#bbf7d0" font-size="11">（会社の安全なAI頭脳）</text>
+          </g>
+
+          <!-- Node 2: Codex -->
+          <g class="diag-node" data-node="codex" onclick="selectNode('codex')">
+            <ellipse class="node-shape" cx="340" cy="88" rx="74" ry="42" fill="#16a34a" stroke="#14532d" stroke-width="3" />
+            <text x="340" y="84" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">Codex</text>
+            <text x="340" y="104" text-anchor="middle" fill="#dcfce7" font-size="11.5" font-weight="700">AIアシスタント</text>
+          </g>
+
+          <!-- Node 3: Human Coder -->
+          <g class="diag-node" data-node="human" onclick="selectNode('human')">
+            <!-- Head -->
+            <ellipse class="node-shape" cx="635" cy="52" rx="28" ry="22" fill="#16a34a" stroke="#14532d" stroke-width="3" />
+            <!-- Body -->
+            <rect class="node-shape" x="580" y="77" width="110" height="62" rx="12" fill="#15803d" stroke="#14532d" stroke-width="3" />
+            <text x="635" y="103" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">あなた</text>
+            <text x="635" y="123" text-anchor="middle" fill="#dcfce7" font-size="11.5" font-weight="700">（人間・指示役）</text>
+          </g>
+
+          <!-- Node 4: VS Code -->
+          <g class="diag-node active-node" data-node="vscode" onclick="selectNode('vscode')">
+            <rect class="node-shape" x="315" y="188" width="210" height="76" rx="14" fill="#15803d" stroke="#14532d" stroke-width="3" />
+            <text x="420" y="220" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">VS Code</text>
+            <text x="420" y="244" text-anchor="middle" fill="#dcfce7" font-size="12.5" font-weight="700">人間とAIがいっしょに使う「作業台」</text>
+          </g>
+
+          <!-- Node 5: Python -->
+          <g class="diag-node" data-node="python" onclick="selectNode('python')">
+            <rect class="node-shape" x="155" y="318" width="200" height="66" rx="12" fill="#16a34a" stroke="#14532d" stroke-width="3" />
+            <text x="255" y="347" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800">Python</text>
+            <text x="255" y="368" text-anchor="middle" fill="#dcfce7" font-size="12" font-weight="700">今回入れる実行エンジン ★</text>
+          </g>
+
+          <!-- Node 6: C/C++ -->
+          <g class="diag-node" data-node="cpp" onclick="selectNode('cpp')">
+            <rect class="node-shape" x="470" y="318" width="200" height="66" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 3" />
+            <text x="570" y="347" text-anchor="middle" fill="#334155" font-size="16" font-weight="800">C / C++ など</text>
+            <text x="570" y="368" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">（将来ほかの言語も追加可能）</text>
+          </g>
+        </svg>
+
+        <div class="diagram-detail-box" id="diagram-detail">
+          <div class="diagram-detail-header">
+            <h3 class="diagram-detail-title" id="detail-title">VS Code（ブイエスコード）</h3>
+            <span class="diagram-detail-metaphor" id="detail-metaphor">たとえ：Word のような「専用デスク・作業台」</span>
+          </div>
+          <p class="diagram-detail-body" id="detail-body">
+            人間（あなた）とAI（Codex）が、<strong>同じ画面・同じファイルを見ながら共同作業をする場所</strong>です。ファイルを保存したり、ボタン1つでプログラムを動かしたりできます。VS Code があることで、初心者でも迷子にならずにAIと開発ができます。
+          </p>
+        </div>
+      </div>
+
+      <h3>始める前に確認しておくこと（準備リスト）</h3>
+      <div class="prereq-grid">
+        <div class="prereq-item">
+          <div class="prereq-icon">🏢</div>
+          <h4>ChatGPT Enterprise アカウント</h4>
+          <p>会社から配布されたアカウントで、普段ブラウザから ChatGPT にログインできることを確認しておきましょう。</p>
+        </div>
+        <div class="prereq-item">
+          <div class="prereq-icon">💻</div>
+          <h4>普段お使いのパソコン</h4>
+          <p>Windows / Mac のどちらでもOKです。ページ上部のボタンで、お使いのパソコンに合わせて手順を切り替えられます。</p>
+        </div>
+        <div class="prereq-item">
+          <div class="prereq-icon">🔑</div>
+          <h4>ソフトのインストール権限</h4>
+          <p>社内PCのセキュリティ制限でインストール時に管理者パスワードを求められた場合は、情シス（IT部門）へ申請してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1 (Why VS Code?) -->
+    <section class="section-card" id="why-vscode">
+      <div class="section-header">
+        <div>
+          <span class="section-label">よくあるギモンを解決</span>
+          <h2>なぜ「黒い画面（ターミナル）」に直接書かず、VS Code を使うの？</h2>
+        </div>
+      </div>
+
+      <p class="lead">
+        「パソコンの黒い画面（ターミナル／コマンドプロンプト）に直接コードを打ったら動いたよ！わざわざ VS Code を入れる必要があるの？」<br />
+        これは初めてプログラミングに触れる方から<strong>本当によく出る、とても自然な疑問</strong>です。理由を比べてみましょう。
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <span class="compare-badge">ターミナル（黒い画面）に直接打つ場合</span>
+          <h3>電卓や「使い捨ての付箋」で文章を書くようなもの</h3>
+          <ul class="compare-list">
+            <li><strong>保存してやり直しにくい：</strong>画面を閉じると消えたり、途中の1行だけ直すのが大変です。</li>
+            <li><strong>ミスに気づきにくい：</strong>文字が全部同じ色で、カッコの抜けや打ち間違いを見つけられません。</li>
+            <li><strong>AIと一緒に作業しにくい：</strong>ChatGPTの画面と黒い画面を何度もコピー＆ペーストで往復することになります。</li>
+          </ul>
+          <div class="mini-terminal">
+            &gt;&gt;&gt; print("こんにちは)<br />
+            <span class="err">SyntaxError: unterminated string literal</span><br />
+            （どこを間違えたか分かりにくく、長い処理はすぐ迷子に…）
+          </div>
+        </div>
+
+        <div class="compare-card good">
+          <span class="compare-badge">VS Code を使う場合（おすすめ！）</span>
+          <h3>Word や「整理された作業机」で AI と並んで作業する感覚</h3>
+          <ul class="compare-list">
+            <li><strong>ファイルとして保存・再利用できる：</strong>昨日作ったプログラムを今日また開き、少しずつ育てられます。</li>
+            <li><strong>色分け＆自動チェック：</strong>スペルミスやカッコの抜けを赤い波線で教えてくれます。</li>
+            <li><strong>AI（Codex）が隣に座ってくれる：</strong>あなたのファイルをAIが直接読み取り、修正案を作ってくれます。</li>
+            <li><strong>他の言語にも対応：</strong>今回入れる Python だけでなく、将来 C/C++ などを使いたくなっても同じ作業台でOKです。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>VS Code の画面はこう見えます（4つのエリアだけ覚えればOK）</h3>
+      <p class="lead">最初に開くとボタンが多く見えて驚くかもしれませんが、実際に使うのは次の4か所だけです。</p>
+
+      <div class="vscode-mock" aria-label="VS Codeの画面構成イメージ">
+        <div class="vscode-titlebar">
+          <span class="dots">
+            <span class="dot" style="background:#ef4444;"></span>
+            <span class="dot" style="background:#f59e0b;"></span>
+            <span class="dot" style="background:#22c55e;"></span>
+          </span>
+          <span>Visual Studio Code — my-first-ai-app</span>
+        </div>
+        <div class="vscode-body">
+          <div class="vscode-pane vscode-sidebar">
+            <div class="pane-tag">① ファイル一覧</div>
+            <div style="color:#475569; line-height:1.9;">
+              📁 my-first-ai-app<br />
+              &nbsp;&nbsp;📄 <strong>hello.py</strong><br />
+              &nbsp;&nbsp;📄 data.csv
+            </div>
+            <p style="font-size:12px; color:#64748b; margin-top:10px;">
+              パソコンのフォルダの中身が見えます。
+            </p>
+          </div>
+          <div class="vscode-pane vscode-editor">
+            <div class="pane-tag">② 作業エリア（コード）</div>
+            <div class="mock-code">
+              <span class="kw">import</span> datetime<br />
+              today = datetime.date.today()<br />
+              <span class="fn">print</span>(<span class="str">"こんにちは！"</span>, today)
+            </div>
+            <p style="font-size:12px; color:#64748b; margin-top:10px;">
+              Wordのように中身を確認・編集でき、右上の「▶」ボタンで実行できます。
+            </p>
+          </div>
+          <div class="vscode-pane vscode-ai">
+            <div class="pane-tag">③ Codex（AIチャット）</div>
+            <div style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; padding:8px; font-size:12px; margin-bottom:8px;">
+              <strong>あなた：</strong><br />今日の日付も表示するように直して！
+            </div>
+            <div style="background:#dcfce7; border-radius:8px; padding:8px; font-size:12px; color:#14532d;">
+              <strong>Codex：</strong><br /><code>hello.py</code> を更新しました。確認してください！
+            </div>
+          </div>
+        </div>
+        <div class="vscode-bottom">
+          <div class="pane-tag">④ 実行結果（下のパネル）</div>
+          <div style="font-family:var(--font-mono); font-size:12.5px;">
+            こんにちは！ 2026-12-20 &nbsp;<span style="color:#94a3b8;">← プログラムを動かした結果がここに表示されます</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: Python -->
+    <section class="section-card" id="step1">
+      <div class="section-header">
+        <div>
+          <span class="section-label">STEP 1 / 5</span>
+          <h2>Python（パイソン）をインストールする</h2>
+        </div>
+        <label class="step-done-toggle" data-step="1">
+          <input type="checkbox" onchange="toggleStep(1, this.checked)" />
+          <span>Step 1 完了</span>
+        </label>
+      </div>
+
+      <p class="lead">
+        まずはプログラムを動かすための「エンジン」である <strong>Python</strong> をパソコンに入れます。<br />
+        <span class="win-only"><strong>現在：Windows 向けの手順</strong>を表示しています。</span>
+        <span class="mac-only"><strong>現在：Mac 向けの手順</strong>を表示しています。</span>
+      </p>
+
+      <!-- Windows Instructions -->
+      <div class="win-only">
+        <ol class="steps-list">
+          <li>
+            <span class="step-title-inline">Python 公式サイトを開く</span>
+            下のボタンから Python の公式サイトを開き、画面にある大きな黄色のボタン <strong>「Download Python 3.xx.x」</strong> をクリックしてダウンロードします。
+            <div>
+              <a class="ext-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 公式サイトを開く ↗</a>
+            </div>
+          </li>
+          <li>
+            <span class="step-title-inline">ダウンロードしたファイルを開く</span>
+            パソコンの「ダウンロード」フォルダに保存された <code>python-3.xx.x-amd64.exe</code> をダブルクリックして起動します。
+          </li>
+          <li>
+            <span class="step-title-inline">【超重要！】一番下のチェックボックスを必ずONにする</span>
+            インストーラが開いたら、<strong>「Install Now」を押す前に</strong>、画面一番下の <strong><code>Add python.exe to PATH</code></strong> に必ずチェックを入れてください！
+            <div class="installer-mock">
+              <div class="installer-mock-title">Python インストーラ画面の下部イメージ</div>
+              <div class="installer-check-row">
+                <span class="fake-checkbox">✓</span>
+                <span>Add python.exe to PATH</span>
+                <span style="font-family:var(--font-sans); font-size:12.5px; color:#b45309;">← ここに絶対チェック！</span>
+              </div>
+            </div>
+            <p style="font-size:13.5px; color:#64748b; margin:8px 0 0;">
+              ※ このチェックを入れることで、VS Code がパソコンの中から Python を自動で見つけられるようになります。
+            </p>
+          </li>
+          <li>
+            <span class="step-title-inline">「Install Now」をクリックして完了まで待つ</span>
+            チェックを入れたら、上の <strong>「Install Now」</strong> をクリックします。「Setup was successful」と表示されたら、右下の <strong>「Close」</strong> を押して完了です！
+          </li>
+        </ol>
+      </div>
+
+      <!-- Mac Instructions -->
+      <div class="mac-only">
+        <ol class="steps-list">
+          <li>
+            <span class="step-title-inline">Python 公式サイトを開く</span>
+            下のボタンから Python の公式サイトを開き、<strong>「Download Python 3.xx.x」</strong> をクリックしてインストーラ（<code>.pkg</code> ファイル）をダウンロードします。
+            <div>
+              <a class="ext-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 公式サイトを開く ↗</a>
+            </div>
+          </li>
+          <li>
+            <span class="step-title-inline">インストーラを開いて「続ける」を押す</span>
+            ダウンロードした <code>python-3.xx.x-macos11.pkg</code> をダブルクリックし、画面の案内どおりに「続ける」→「同意する」→「インストール」と進めます。
+          </li>
+          <li>
+            <span class="step-title-inline">Mac のパスワードを入力して完了</span>
+            途中で Mac のログインパスワードを聞かれたら入力します。「インストールが完了しました」と出たら「閉じる」を押して完了です！
+          </li>
+        </ol>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 ちゃんと入ったか不安な方へ</div>
+        <p>今はまだ黒い画面で確認しなくても大丈夫です。次のステップで VS Code を入れたあと、まとめて動作確認を行います！</p>
+      </div>
+    </section>
+
+    <!-- STEP 2: VS Code -->
+    <section class="section-card" id="step2">
+      <div class="section-header">
+        <div>
+          <span class="section-label">STEP 2 / 5</span>
+          <h2>VS Code をインストールして日本語化する</h2>
+        </div>
+        <label class="step-done-toggle" data-step="2">
+          <input type="checkbox" onchange="toggleStep(2, this.checked)" />
+          <span>Step 2 完了</span>
+        </label>
+      </div>
+
+      <p class="lead">
+        次に、あなたと AI（Codex）がいっしょに作業するための「作業台」、<strong>Visual Studio Code（VS Code）</strong> を入れます。最初だけ英語メニューですが、すぐに日本語へ切り替えられます！
+      </p>
+
+      <ol class="steps-list">
+        <li>
+          <span class="step-title-inline">VS Code 公式サイトからダウンロード</span>
+          下のリンクを開き、
+          <span class="win-only"><strong>「Download for Windows」</strong></span>
+          <span class="mac-only"><strong>「Download for Mac」</strong></span>
+          をクリックしてダウンロードします。
+          <div>
+            <a class="ext-link" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">VS Code 公式サイトを開く ↗</a>
+          </div>
+        </li>
+        <li class="win-only">
+          <span class="step-title-inline">インストーラを実行（Windows）</span>
+          ダウンロードした <code>VSCodeUserSetup-x64-....exe</code> をダブルクリックします。使用許諾契約書に「同意する」を選び、あとは基本的にそのまま「次へ」→「インストール」→「完了」と進めればOKです。
+        </li>
+        <li class="mac-only">
+          <span class="step-title-inline">アプリケーションフォルダへ入れる（Mac）</span>
+          ダウンロードした ZIP ファイルを解凍すると「Visual Studio Code」のアイコンが出てきます。それを Finder の <strong>「アプリケーション」</strong> フォルダにドラッグ＆ドロップして開きます。
+        </li>
+        <li>
+          <span class="step-title-inline">画面を日本語にする（超おすすめ！）</span>
+          VS Code が開いたら、左端の縦に並んだアイコンの中から <strong>四角が4つ集まったマーク（Extensions / 拡張機能）</strong> をクリックします。<br />
+          <span style="font-size:14px; color:#475569;">
+            （ショートカット：
+            <span class="win-only"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd></span>
+            <span class="mac-only"><kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd></span>
+            でも開けます）
+          </span>
+          <br />
+          検索欄に <code>Japanese</code> と入力し、<strong>「Japanese Language Pack for Visual Studio Code」（発行元：Microsoft）</strong> の <strong>Install</strong> を押します。インストール後に右下に表示される <strong>「Change Language and Restart」</strong> を押すと、VS Code が日本語で再起動します！
+        </li>
+        <li>
+          <span class="step-title-inline">Python 用の公式拡張機能も入れておく</span>
+          もう一度左端の「拡張機能（四角4つのマーク）」を開き、検索欄に <code>Python</code> と入力します。<br />
+          一番上に出てくる <strong>「Python」（発行元：Microsoft）</strong> の <strong>「インストール」</strong> をクリックします。これで VS Code 上に「▶ 実行ボタン」が表示されるようになります。
+        </li>
+      </ol>
+    </section>
+
+    <!-- STEP 3: Codex Extension -->
+    <section class="section-card" id="step3">
+      <div class="section-header">
+        <div>
+          <span class="section-label">STEP 3 / 5</span>
+          <h2>VS Code に「Codex」拡張機能を入れる</h2>
+        </div>
+        <label class="step-done-toggle" data-step="3">
+          <input type="checkbox" onchange="toggleStep(3, this.checked)" />
+          <span>Step 3 完了</span>
+        </label>
+      </div>
+
+      <p class="lead">
+        いよいよ VS Code の作業台に、AIアシスタントの <strong>Codex</strong> を呼び込みます。
+      </p>
+
+      <ol class="steps-list">
+        <li>
+          <span class="step-title-inline">拡張機能メニューを開く</span>
+          VS Code の左端にある <strong>拡張機能アイコン（四角4つのマーク）</strong> をクリックします（
+          <span class="win-only"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd></span>
+          <span class="mac-only"><kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd></span>
+          ）。
+        </li>
+        <li>
+          <span class="step-title-inline">「Codex」を検索して OpenAI 公式を選ぶ</span>
+          検索ボックスに <code>Codex</code> と入力します。<br />
+          似た名前の非公式ツールが表示されることがあるため、必ず <strong>発行元が「OpenAI」</strong> になっている公式の拡張機能（ID: <code>openai.chatgpt</code>）であることを確認してください。
+          <div class="copy-box">
+            <span>openai.chatgpt</span>
+            <button type="button" class="copy-btn" onclick="copyText('openai.chatgpt', this)">IDをコピー</button>
+          </div>
+          <span style="font-size:13.5px; color:#64748b;">※ 上の ID をそのまま検索欄に貼り付けると、公式の Codex 拡張機能だけが確実に見つかります！</span>
+        </li>
+        <li>
+          <span class="step-title-inline">「インストール」をクリックする</span>
+          青い <strong>「インストール」</strong> ボタンを押します。数秒〜数十秒で完了し、VS Code のサイドバー（左端または右端のバー）に <strong>Codex のアイコン</strong> が追加されます。
+        </li>
+      </ol>
+
+      <details class="win-only">
+        <summary>Windows で「サンドボックス」や「WSL」についての案内が出たときは？（必要な場合のみ）</summary>
+        <p style="font-size:14.5px; margin-top:6px;">
+          基本的にはインストールしたそのままの状態で使い始められますが、社内PCの権限設定によっては Windows でのコマンド自動実行時に制限や追加設定の案内が出ることがあります。
+        </p>
+        <ul style="font-size:14px; color:#475569; margin:0; padding-left:20px;">
+          <li>まずは <strong>コードの作成・編集の提案</strong> を受けて、自分で「▶」ボタンを押して実行する使い方ならそのまま問題なく動きます。</li>
+          <li>もし AI にコマンド実行まで本格的に任せたいときにエラーが出る場合は、社内のエンジニアやIT担当者に「Codex の Windows サンドボックス設定、または WSL 環境が必要か」と相談するとスムーズです。</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- STEP 4: ChatGPT Enterprise Login -->
+    <section class="section-card" id="step4">
+      <div class="section-header">
+        <div>
+          <span class="section-label">STEP 4 / 5</span>
+          <h2>ChatGPT Enterprise アカウントと連携（ログイン）する</h2>
+        </div>
+        <label class="step-done-toggle" data-step="4">
+          <input type="checkbox" onchange="toggleStep(4, this.checked)" />
+          <span>Step 4 完了</span>
+        </label>
+      </div>
+
+      <p class="lead">
+        Codex 拡張機能に、会社契約の <strong>ChatGPT Enterprise</strong> をつなぎます。これで「安全なAIの頭脳」が VS Code と接続されます。
+      </p>
+
+      <ol class="steps-list">
+        <li>
+          <span class="step-title-inline">VS Code の Codex アイコンをクリック</span>
+          先ほど追加された <strong>Codex アイコン</strong> をクリックして、Codex パネルを開きます。
+        </li>
+        <li>
+          <span class="step-title-inline">「Sign in with ChatGPT（ChatGPTでサインイン）」をクリック</span>
+          パネル内にあるログインボタンを押すと、お使いの Web ブラウザ（Chrome や Edge など）が自動で開きます。
+        </li>
+        <li>
+          <span class="step-title-inline">会社の ChatGPT Enterprise アカウントでログイン</span>
+          普段業務で使っている <strong>会社のメールアドレス（SSO）</strong> でログインします。
+        </li>
+        <li>
+          <span class="step-title-inline">【超重要！】会社の Enterprise ワークスペースを選ぶ</span>
+          もし個人用アカウントと会社用ワークスペースの両方が表示された場合は、<strong>必ず会社名の入った「Enterprise ワークスペース」</strong> を選択してください。
+        </li>
+        <li>
+          <span class="step-title-inline">「Visual Studio Code を開く」を許可する</span>
+          認証が終わるとブラウザ上部に「Visual Studio Code を開きますか？」というポップアップが出ます。<strong>「開く」</strong> をクリックすると VS Code に自動で戻り、連携完了です！
+        </li>
+      </ol>
+
+      <div class="callout safe">
+        <div class="callout-title">🔒 ChatGPT Enterprise で連携するメリットと注意点</div>
+        <ul style="margin:0; padding-left:20px;">
+          <li><strong>データがAIの学習に使われない：</strong>会社の Enterprise ワークスペースでサインインしていれば、企業のセキュリティ・プライバシー保護のもとで安全に利用できます。</li>
+          <li><strong>もしログイン時にブロックされたら：</strong>会社側の管理画面で「IDE / Codex 拡張機能の利用」がまだ有効化されていない場合があります。その場合は社内の ChatGPT 管理者に有効化を依頼してください。</li>
+          <li><strong>社内ルールの確認：</strong>個人情報や社外秘ファイルの扱いについては、会社のAI利用ガイドラインにしたがってください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STEP 5: First Run -->
+    <section class="section-card" id="step5">
+      <div class="section-header">
+        <div>
+          <span class="section-label">STEP 5 / 5</span>
+          <h2>動作確認！はじめての「AIといっしょにプログラミング」</h2>
+        </div>
+        <label class="step-done-toggle" data-step="5">
+          <input type="checkbox" onchange="toggleStep(5, this.checked)" />
+          <span>Step 5 完了</span>
+        </label>
+      </div>
+
+      <p class="lead">
+        お疲れさまでした！ここまでの設定がうまく動いているか、AIに日本語でお願いして最初のプログラムを作って動かしてみましょう。<strong>コードは1文字も自分で打たなくてOKです！</strong>
+      </p>
+
+      <ol class="steps-list">
+        <li>
+          <span class="step-title-inline">作業用の新しいフォルダを作る</span>
+          まずデスクトップや「ドキュメント」フォルダの中に、練習用の空のフォルダを1つ作ります。<br />
+          フォルダ名は半角英数字で <code>my-first-ai-app</code> にしておくのがおすすめです（日本語名よりトラブルが少なくなります）。
+        </li>
+        <li>
+          <span class="step-title-inline">VS Code でそのフォルダを開く</span>
+          VS Code の上部メニューから <strong>「ファイル」→「フォルダーを開く」</strong> を選び、いま作った <code>my-first-ai-app</code> フォルダを選択します。<br />
+          <span style="font-size:13.5px; color:#64748b;">※「このフォルダー内のファイルの作成者を信頼しますか？」と聞かれたら、自分で作ったフォルダなので <strong>「はい、作成者を信頼します」</strong> をクリックしてOKです。</span>
+        </li>
+        <li>
+          <span class="step-title-inline">Codex のチャット欄に日本語でお願いする</span>
+          Codex パネルの入力欄に、下の文章をコピーして貼り付け、送信（<kbd>Enter</kbd>）してみてください。
+          <div class="copy-box prompt-box">
+            <span>日本の挨拶と今日の日付、現在時刻をわかりやすく表示する hello.py を作ってください。私は初心者なので、どう実行すればいいかもやさしく教えてください。</span>
+            <button type="button" class="copy-btn" onclick="copyText('日本の挨拶と今日の日付、現在時刻をわかりやすく表示する hello.py を作ってください。私は初心者なので、どう実行すればいいかもやさしく教えてください。', this)">プロンプトをコピー</button>
+          </div>
+        </li>
+        <li>
+          <span class="step-title-inline">AIの提案を確認して「適用（承認）」する</span>
+          Codex が <code>hello.py</code> の作成を提案してくれます。確認ボタン（Accept / 適用 / 承認 など）を押すと、左のファイル一覧に <code>hello.py</code> が自動でできあがります！
+        </li>
+        <li>
+          <span class="step-title-inline">右上の「▶」ボタンで実行してみよう！</span>
+          左のファイル一覧から <code>hello.py</code> をクリックして開き、画面の右上にある <strong>「▶（Python ファイルの実行）」ボタン</strong> をクリックします。<br />
+          画面の下側に「こんにちは！」と今日の日付・時刻が表示されたら…… <strong>🎉 環境構築は大成功です！！</strong>
+        </li>
+      </ol>
+
+      <div class="callout tip">
+        <div class="callout-title">✨ ここから先、どんなことに使える？</div>
+        <p>この環境ができあがると、日本語で Codex に頼むだけで日々の業務をどんどん自動化できます。</p>
+        <div class="idea-grid">
+          <div class="idea-card">
+            <strong>📊 Excel・CSV の集計を自動化</strong>
+            <p>「複数のCSVファイルを1つにまとめて、部署ごとの合計を出して」と依頼できます。</p>
+          </div>
+          <div class="idea-card">
+            <strong>📁 ファイル名の一括整理</strong>
+            <p>「フォルダ内のファイル名の先頭に、今日の日付をまとめて付けて」などの単純作業を一瞬で終わらせられます。</p>
+          </div>
+          <div class="idea-card">
+            <strong>📝 テキストの抽出・整形</strong>
+            <p>議事録やログから特定のキーワードだけを抜き出して表にまとめるツールも作れます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Glossary -->
+    <section class="section-card" id="faq">
+      <div class="section-header">
+        <div>
+          <span class="section-label">困ったとき・用語辞典</span>
+          <h2>よくある質問（Q&amp;A）と超かんたん用語集</h2>
+        </div>
+      </div>
+
+      <h3>よくあるつまずき・Q&amp;A</h3>
+
+      <details>
+        <summary>Q. プログラミングの文法を全部覚えないといけませんか？</summary>
+        <p style="margin:0;">
+          <strong>いいえ、覚えなくて大丈夫です！</strong><br />
+          これからのAIプログラミングでは、人間が「やりたいこと」を日本語でわかりやすく伝え、AIが書いたコードの内容を「これってどういう意味？」とAI自身に説明してもらいながら進めるのが基本スタイルです。
+        </p>
+      </details>
+
+      <details>
+        <summary>Q. 画面の下に「黒い画面（ターミナル）」が出てきてちょっと怖いです…</summary>
+        <p style="margin:0;">
+          <strong>パソコンが壊れるわけではないのでご安心ください！</strong><br />
+          VS Code の下に出てくるターミナルは、プログラムを実行したときの<strong>「結果を表示する電光掲示板（モニター）」</strong>のようなものです。赤い英語のエラーが出たとしても、その文字をそのままコピーして Codex に「このエラーが出ました。直してください」と貼り付ければ、AIが原因を調べて直してくれます。
+        </p>
+      </details>
+
+      <details>
+        <summary>Q. 「Python が見つかりません」というエラーが出ました</summary>
+        <p style="margin:0;">
+          Windows の場合、Step 1 で <strong><code>Add python.exe to PATH</code></strong> のチェックを入れ忘れたことが一番多い原因です。<br />
+          また、Python をインストールした直後に VS Code を開きっぱなしにしていると認識されないことがあります。まずは <strong>VS Code を一度閉じて開き直す</strong> ことを試してください。それでもダメな場合は、Python インストーラをもう一度開いて「Modify」または再インストール時に PATH のチェックを入れてください。
+        </p>
+      </details>
+
+      <details>
+        <summary>Q. インストールしようとしたら「管理者のユーザー名とパスワード」を求められました</summary>
+        <p style="margin:0;">
+          会社のセキュリティポリシーで、勝手なソフトのインストールが制限されている状態です。無理に進めようとせず、社内の情報システム部門（ITヘルプデスク）に「業務で Python と Visual Studio Code をインストールしたい」と申請してください。
+        </p>
+      </details>
+
+      <details>
+        <summary>Q. ChatGPT Enterprise でログインしたのに Codex が使えません</summary>
+        <p style="margin:0;">
+          以下の2点を確認してみてください。<br />
+          1. ログイン時に個人ワークスペースではなく、<strong>会社の Enterprise ワークスペース</strong> を選んでいるか。<br />
+          2. 会社の ChatGPT Enterprise 管理設定で、<strong>Codex / IDE 拡張機能の利用が許可されているか</strong>（管理者の方にご確認ください）。
+        </p>
+      </details>
+
+      <h3 style="margin-top:28px;">超かんたん用語辞典</h3>
+      <table class="glossary-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">用語</th>
+            <th style="width: 30%;">ひとことで言うと</th>
+            <th>かんたんな説明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="glossary-term">ChatGPT Enterprise</td>
+            <td>会社の安全なAIの頭脳</td>
+            <td>企業向けにセキュリティが強化された ChatGPT の契約。入力内容がAIの学習に使われません。</td>
+          </tr>
+          <tr>
+            <td class="glossary-term">Codex（コーデックス）</td>
+            <td>隣に座るAIアシスタント</td>
+            <td>VS Code の中で動く OpenAI 公式の拡張機能。あなたのファイルを見ながらコードを書き、エラーも直してくれます。</td>
+          </tr>
+          <tr>
+            <td class="glossary-term">VS Code</td>
+            <td>人間とAIの共通「作業台」</td>
+            <td>Microsoft 製の無料ソフト。ファイル管理、色分け編集、実行ボタン、AIチャットがすべて1画面にまとまっています。</td>
+          </tr>
+          <tr>
+            <td class="glossary-term">Python（パイソン）</td>
+            <td>プログラムを動かすエンジン</td>
+            <td>データ分析や業務自動化にとても強いプログラミング言語。初心者にもAIにも扱いやすく、最初に学ぶのに最適です。</td>
+          </tr>
+          <tr>
+            <td class="glossary-term">拡張機能（Extension）</td>
+            <td>スマホの「アプリ追加」</td>
+            <td>VS Code に新しい機能（日本語化、Python支援、Codexなど）をあとから足すための仕組みです。</td>
+          </tr>
+          <tr>
+            <td class="glossary-term">ターミナル</td>
+            <td>結果が表示されるモニター</td>
+            <td>パソコンに文字で直接命令を出したり、プログラムの実行結果やエラーを見たりする画面のことです。</td>
+          </tr>
+          <tr>
+            <td class="glossary-term">プロンプト</td>
+            <td>AIへの「お願いの文章」</td>
+            <td>Codex のチャット欄に書く日本語の指示のこと。丁寧に「目的・入力・出力」を伝えるほど精度が上がります。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p>このガイドはそのままブラウザの「印刷 → PDFに保存」で配布資料としても使えます。</p>
+    </footer>
+  </main>
+
+  <script>
+    // OS Switcher
+    function setOS(os) {
+      document.body.classList.remove('os-win', 'os-mac');
+      document.body.classList.add('os-' + os);
+      document.getElementById('btn-win').classList.toggle('active', os === 'win');
+      document.getElementById('btn-mac').classList.toggle('active', os === 'mac');
+      try {
+        localStorage.setItem('ai_setup_guide_os', os);
+      } catch (e) {}
+    }
+
+    // Architecture Diagram Interactivity
+    const nodeDetails = {
+      chatgpt: {
+        title: 'ChatGPT Enterprise（会社契約）',
+        metaphor: 'たとえ：会社のセキュリティで守られた「AIの頭脳・契約」',
+        body: 'Codex を動かすための大元の契約と頭脳です。個人版とは異なり、会社の Enterprise 契約でログインすることで、業務のコードや指示が外部のAI学習に使われない安全な環境で利用できます。'
+      },
+      codex: {
+        title: 'Codex（VS Code 拡張機能）',
+        metaphor: 'たとえ：作業台の隣に座ってくれる「AIアシスタント」',
+        body: 'ChatGPT Enterprise の頭脳を、VS Code の中へ直接つないでくれる相棒です。ブラウザにコピペしなくても、あなたのフォルダ内のファイルを直接読んで、コードを書いてくれたりエラーを直してくれたりします。'
+      },
+      human: {
+        title: 'あなた（人間・指示役）',
+        metaphor: 'たとえ：企画・チェックを担当する「ディレクター」',
+        body: 'コードを一から暗記して書く必要はありません。「こういう作業を自動化したい」と日本語で指示を出し、AIが作ったものを確認して実行ボタンを押す役割です。'
+      },
+      vscode: {
+        title: 'VS Code（ブイエスコード）',
+        metaphor: 'たとえ：Word のような「専用デスク・作業台」',
+        body: '人間（あなた）とAI（Codex）が、同じ画面・同じファイルを見ながら共同作業をする場所です。ファイルを保存したり、色分けでミスを見つけたり、ボタン1つでプログラムを動かしたりできます。'
+      },
+      python: {
+        title: 'Python（パイソン）',
+        metaphor: 'たとえ：指示書を実際に動かす「エンジン・調理器具」',
+        body: 'VS Code 上で作ったプログラム（指示書）をパソコン上で実際に動かしてくれる言語・エンジンです。Excel処理、データ集計、ファイル整理など業務効率化が得意です。'
+      },
+      cpp: {
+        title: 'C / C++ など（その他の言語）',
+        metaphor: 'たとえ：将来増やせる「別の調理器具」',
+        body: '今回セットアップするのは Python だけですが、VS Code という「作業台」の使い方に一度慣れてしまえば、将来 C/C++ や JavaScript など別の言語が必要になっても同じ作業台のまま広げられます。'
+      }
+    };
+
+    function selectNode(key) {
+      const info = nodeDetails[key];
+      if (!info) return;
+      document.getElementById('detail-title').textContent = info.title;
+      document.getElementById('detail-metaphor').textContent = info.metaphor;
+      document.getElementById('detail-body').textContent = info.body;
+
+      document.querySelectorAll('.diag-node').forEach(el => {
+        el.classList.toggle('active-node', el.dataset.node === key);
+      });
+    }
+
+    // Step Progress Tracker
+    const totalSteps = 5;
+    let completedSteps = {};
+
+    function loadProgress() {
+      try {
+        const savedOS = localStorage.getItem('ai_setup_guide_os');
+        if (savedOS === 'mac' || savedOS === 'win') {
+          setOS(savedOS);
+        } else if (navigator.platform && navigator.platform.toUpperCase().indexOf('MAC') >= 0) {
+          setOS('mac');
+        }
+
+        const saved = JSON.parse(localStorage.getItem('ai_setup_guide_steps') || '{}');
+        completedSteps = saved;
+        document.querySelectorAll('.step-done-toggle').forEach(label => {
+          const step = label.dataset.step;
+          const isChecked = !!completedSteps[step];
+          label.querySelector('input').checked = isChecked;
+          label.classList.toggle('checked', isChecked);
+        });
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function toggleStep(stepNum, isChecked) {
+      completedSteps[stepNum] = isChecked;
+      const label = document.querySelector('.step-done-toggle[data-step="' + stepNum + '"]');
+      if (label) {
+        label.classList.toggle('checked', isChecked);
+      }
+      try {
+        localStorage.setItem('ai_setup_guide_steps', JSON.stringify(completedSteps));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      let count = 0;
+      for (let i = 1; i <= totalSteps; i++) {
+        if (completedSteps[i]) count++;
+      }
+      const pct = Math.round((count / totalSteps) * 100);
+      const pill = document.getElementById('progress-pill');
+      const bar = document.getElementById('progress-bar');
+      pill.textContent = count === totalSteps ? '🎉 すべて完了！(5 / 5)' : '完了: ' + count + ' / ' + totalSteps + ' ステップ';
+      bar.style.width = pct + '%';
+    }
+
+    // Copy to Clipboard
+    function copyText(text, btn) {
+      const original = btn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'コピーしました ✓';
+          setTimeout(() => { btn.textContent = original; }, 1800);
+        }).catch(() => fallbackCopy(text, btn, original));
+      } else {
+        fallbackCopy(text, btn, original);
+      }
+    }
+
+    function fallbackCopy(text, btn, original) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = 'コピーしました ✓';
+      } catch (e) {
+        btn.textContent = '手動でコピーしてください';
+      }
+      document.body.removeChild(ta);
+      setTimeout(() => { btn.textContent = original; }, 1800);
+    }
+
+    // Auto-expand details when printing to PDF
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('details').forEach(d => d.setAttribute('open', ''));
+    });
+
+    loadProgress();
+  </script>
+</body>
+</html>
